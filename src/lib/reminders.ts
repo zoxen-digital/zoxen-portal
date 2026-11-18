@@ -15,6 +15,7 @@ import { Lead } from "@/models/Lead";
 import { LeadList } from "@/models/LeadList";
 import { nextRenewal } from "./expenses";
 import { formatMoney } from "./utils";
+import { appUrl, sendMail } from "./mailer";
 
 const DAY = 86_400_000;
 const SYSTEM = { name: "Automatic reminder", role: "system" };
@@ -144,10 +145,16 @@ async function ownerSummary() {
     `${failed} failed sign-in${failed === 1 ? "" : "s"}`,
     `${newDevices} new device${newDevices === 1 ? "" : "s"}`,
   ].join(" · ");
+  const title = "Daily summary: last 24 hours";
+  // The owner login (admin@...) has no real inbox, so the email goes to OWNER_EMAIL, or the mailbox we send from.
+  const inbox = (process.env.OWNER_EMAIL || process.env.SMTP_USER || "").trim();
   await notify(
     owners.map((o) => String(o._id)),
-    { title: "Daily summary: last 24 hours", body, link: "/agent/audit", email: { button: "Open audit log" } }
+    { title, body, link: "/agent/audit", ...(inbox ? {} : { email: { button: "Open audit log" } }) }
   );
+  for (const to of inbox.split(",").map((e) => e.trim()).filter(Boolean)) {
+    await sendMail({ to, subject: title, heading: title, lines: [body], button: { label: "Open audit log", url: appUrl("/agent/audit") } });
+  }
   return 1;
 }
 
