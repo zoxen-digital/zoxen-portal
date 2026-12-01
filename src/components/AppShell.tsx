@@ -33,6 +33,7 @@ import {
   Send,
   MapPinned,
   LayoutTemplate,
+  Laptop,
 } from "lucide-react";
 import { MENU_GROUPS } from "./DealTabs";
 import { AskAIButton } from "./AskAI";
@@ -53,6 +54,7 @@ const NAV: { href: string; label: string; icon: LucideIcon; roles: RoleT[]; sect
   { href: "/queries", label: "Queries", icon: FolderKanban, roles: ["super_admin", "team_admin"], section: "Work" },
   { href: "/leads", label: "Leads", icon: Contact, roles: ["super_admin", "team_admin"], section: "Work" },
   { href: "/finder", label: "Lead Finder", icon: MapPinned, roles: ["super_admin", "team_admin"], section: "Work" },
+  { href: "/trade", label: "MacBook Trade", icon: Laptop, roles: ["super_admin"], section: "Work" },
   { href: "/outreach", label: "Cold Email", icon: Send, roles: ["super_admin"], section: "Work" },
   { href: "/submissions", label: "Onboarding", icon: ClipboardList, roles: ["super_admin", "team_admin"], section: "Work" },
   { href: "/invoices", label: "Sales & Billing", icon: FileText, roles: ["super_admin"], section: "Business" },

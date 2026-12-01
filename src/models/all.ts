@@ -27,5 +27,6 @@ import "./Review";
 import "./Settings";
 import "./Task";
 import "./Ticket";
+import "./TradeContact";
 import "./TrashItem";
 import "./User";
